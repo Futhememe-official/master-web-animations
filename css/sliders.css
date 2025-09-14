@@ -1,0 +1,187 @@
+
+
+section.section {
+	position: relative;
+}
+
+ul.section__list {
+    display: block;
+	position: relative;
+    overflow: hidden;
+	height: 85vh;
+}
+.section__each {
+    display: block;
+	padding: 8rem;
+    height: 100%;
+    overflow: hidden;
+	border-radius: 2rem;
+    position: relative;
+}
+
+.sliders .section__each:before {
+    display: none;
+}
+
+.slide {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	border-radius: 2rem;
+    align-items: center;
+    justify-content: center;
+	overflow: hidden;
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+    will-change: transform, cli-path;
+}
+
+
+.slide__img, .slide__bg {
+	position: absolute;
+	left: 0;
+	top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.slide__img img {
+	opacity: 0.65;
+    width: 100%;
+    height: 100%;
+}
+
+.slide__texts {
+	position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+}
+
+.slide__texts > * {
+	color: var(--white);
+	display: block;
+	will-change: transform;
+}
+
+.slide__texts .event, .slide__texts span {
+	font-size: 2.5rem;
+}
+.slide__texts button {
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	width: max-content;
+	padding: 1.6rem 6.1rem;
+	border-radius: 50px;
+	background: rgba(0, 0, 0, 0.2);
+}
+
+.slide__texts h1 {
+	font-family: var(--sans);
+	font-size: 12rem;
+	letter-spacing: -0.2rem;
+    color: var(--line-medium);
+    filter: drop-shadow(-5px 5px 0px var(--color));
+    -webkit-text-stroke: var(--white) 1px;
+    
+}
+
+/* .slide:first-child .slide__bg {
+	background: #00295a;
+}
+.slide:nth-child(2) .slide__bg {
+	background: #87223d;
+}
+.slide:nth-child(3) .slide__bg {
+	background: #e99f72;
+}
+.slide:nth-child(4) .slide__bg {
+	background: #5d4e1d;
+} */
+.slide__bg {
+    background: #000;
+}
+
+
+.btn-slider {
+	position: absolute;
+	z-index: 2;
+	top: 45%;
+	width: 8rem;
+	background: var(--white);
+	height: 8rem;
+	display: flex;
+	justify-content: center;
+	border-radius: 50%;
+	align-items: center;
+	border: 2px solid var(--soft);
+    cursor: pointer;
+    scale: 1;
+    transition: all .25s ease-out;
+}
+.btn-slider:hover {
+    background: #000;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+    scale: 1.15;
+	color: white;
+}
+.btn-slider svg path {
+    transition: all .25s ease-out;
+    transform-origin: center center;
+}
+.btn-slider:hover svg path {
+    fill: white;
+    scale: 0.7;
+}
+
+.btn-prev {
+	left: 8rem;
+	rotate: 180deg;
+}
+.slider3 .btn-prev, .challenge .btn-prev {
+	rotate: 0deg;
+}
+.slider3 .btn-slider, .challenge .btn-slider {
+	border-radius: 50px;
+	height: 4rem;
+	width: 12rem;
+	top: 50%;
+}
+
+
+.btn-slider svg {
+	width: 37%;
+}
+
+.btn-next {
+	right: 8rem;
+}
+.controls {
+	display: flex;
+	position: absolute;
+	z-index: 1;
+	left: 50vw;
+	bottom: 10vh;
+	transform: translateX(-50%);
+	gap: 2rem;
+}
+
+button.controls__btn {
+    cursor: pointer;
+	width: 6vw;
+	background: var(--white);
+	padding: 1rem 0;
+	border: 1px solid var(--line-medium);
+	border-radius: 50px;
+    transition: all .25s ease-out;
+}
+button.controls__btn:hover {
+    color: var(--white);
+    background: #000;
+	border: 1px solid rgba(255, 255, 255, 0.4);
+}

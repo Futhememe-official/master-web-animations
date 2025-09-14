@@ -1,0 +1,10 @@
+.section__each {
+    height: 40vh;
+}
+.section__each:before {
+	left: auto;
+	top: auto;
+	width: 12rem;
+	height: 12rem;
+	font-size: 4rem;
+}

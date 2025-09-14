@@ -1,0 +1,202 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&display=swap');
+html {
+    --title: "Big Shoulders Display", sans-serif;
+    --transition: 1s cubic-bezier(0.38, 0.13, 0, 0.99);
+}
+.section__each {
+	display: grid;
+	grid-template-columns: 1fr 1fr ;
+	gap: 4rem;
+	padding: 8rem;
+    overflow: visible;
+}
+.card {
+	border-radius: 1.5rem;
+    cursor: pointer;
+	display: flex;
+	height: 75vh;
+	overflow: hidden;
+    background: var(--soft);
+    transition: clip-path .8s ease-in-out;
+    width: 100%;
+    border: 1px solid var(--line-soft);
+}
+.card__holder {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.card__layer {
+	position: absolute;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	height: 100%;
+	width: 100%;
+}
+.card__video {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+}
+
+.card__video video {
+	height: 100%;
+}
+
+/* card1 */
+.card1 .clipped {
+	clip-path: inset(50% round 0rem);
+	background: var(--dark);
+}
+
+.card1 .clipped  .marquee-travel {
+	color: var(--white);
+}
+
+/* card2 */
+.card2 {
+	background: var(--color);
+}
+
+.card2 .clipped {
+	background: var(--white);
+}
+
+.card2 .marquee-travel {
+	color: var(--soft);
+}
+
+.card2 .clipped  .marquee-travel  {
+	color: #000;
+}
+
+
+
+/* card3 */
+.card3 {
+	background: #000;
+}
+
+.card3 .clipped {
+	background: var(--white);
+}
+
+.card3 .marquee-travel {
+	color: var(--soft);
+}
+
+.card3 .clipped  .marquee-travel  {
+	color: var(--dark);
+}
+
+
+/* card1 */
+.card1 {
+	background: var(--line-medium);
+}
+
+.marquee .section__each {
+	height: 85vh;
+	padding: 0;
+	justify-content: flex-start;
+	overflow: hidden;
+}
+
+.marquee-travel {
+    --space: 5rem;
+    color: var(--dark);
+	font-family: var(--title);
+	padding-left: var(--space);
+	flex-shrink: 0;
+	font-size: 24rem;
+	font-weight: 820;
+	letter-spacing: -0.7rem;
+	white-space: nowrap;
+    scale: 1;
+    will-change: transform;
+}
+
+.c-mask {
+    transform: translateY(12rem);
+	font-family: var(--title);
+	font-size: 45rem;
+	font-weight: 900;
+	letter-spacing: -1.6rem;
+}
+
+
+
+.marquee-travel::after {
+    content: attr(data-text);
+	padding-left: var(--space);
+}
+
+.marquee-travel, #mask-marquee {
+	--time: 20s;
+	animation: marquee-animation var(--time) infinite linear;
+}
+@keyframes marquee-animation {
+	0% { transform: translateX(0%); }
+	100% { transform: translateX(-50%); }
+}
+
+
+/* ___________________ INTERACTIONS ___________________ */
+/* ___________________ INTERACTIONS ___________________ */
+.card {
+    transition: background-color var(--transition);
+}
+.clipped {
+    transition: clip-path var(--transition);
+}
+.marquee-travel {
+    transition: scale var(--transition);
+}
+
+.card:hover .marquee-travel {
+	scale: 1.6;
+}
+
+
+/* card1 */
+.card1 .clipped {
+	clip-path: inset(50% round 0rem);
+}
+
+.card1:hover .clipped {
+	clip-path: inset(0% round 1.5rem);
+}
+
+/* card2 */
+.card2 .clipped {
+    clip-path: circle(0% at 50% 100%);
+}
+
+.card2:hover .clipped {
+	clip-path: circle(113% at 50% 100%);
+}
+
+/* card3 */
+.card3:hover {
+    background-color: var(--line-color);
+}
+.card3 .clipped {
+    clip-path: polygon(50% 15%, 50% 15%, 80% 40%, 70% 80%, 40% 80%, 30% 80%, 30% 80%, 20% 40%);
+}
+
+.card3:hover .clipped {
+	clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+/* card4 */
+.card4 .card__video {
+    -webkit-clip-path: url(#mask-marquee);
+    clip-path: url(#mask-marquee);
+}
+.card4:hover {
+    background: var(--line-color);
+}

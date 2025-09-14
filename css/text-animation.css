@@ -1,0 +1,65 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@100..900&display=swap');
+.section__list {
+    grid-template-columns: 1fr;
+}
+.titles h1 {
+	font-family:"Big Shoulders Display", sans-serif;
+	font-size: 20rem;
+	width: 70vw;
+	letter-spacing: -0.4rem;
+	font-weight: 900;
+}
+.subt {
+	font-family:"Big Shoulders Display", sans-serif;
+	font-size: 10rem;
+	font-weight: 900;
+
+}
+
+.titles li, .subtitles li  {
+	height: 80vh;
+}
+
+.char-js {
+	will-change: transform;
+}
+
+
+.title_1 .word-js {
+	overflow: hidden;
+	margin-top: -1vh;
+}
+
+.title_2 h1 .word-js {
+	perspective: 800px;
+	transform-style: preserve-3d;
+}
+.subt_2 .lines-js {
+	perspective: 80rem;
+	transform-style: preserve-3d;
+}
+.subt_1 .lines-js {
+	overflow: hidden;
+}
+.word-js, .char-js {
+	will-change: transform;
+}
+
+.subt_3 .lines-js {
+	overflow: hidden;
+}
+
+.challenge_title h1 {
+	text-align: center;
+	font-size: 16rem;
+	width: 60vw;
+	color: #d8bfc0
+}
+.titles, .subtitles {
+	/* display: none; */
+}
+.challenge {
+	/* display: block; */
+}
